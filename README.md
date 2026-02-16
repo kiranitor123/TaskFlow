@@ -1,59 +1,23 @@
-# Taskflow
+# TaskFlow
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+Aplicación de gestión de tareas colaborativas construida con Angular.
 
-## Development server
+## Instrucciones de ejecución
 
-To start a local development server, run:
+1. Instalar dependencias: `npm install`
+2. Ejecutar la aplicación: `ng serve`
+3. Abrir en el navegador: `http://localhost:4200`
 
-```bash
-ng serve
-```
+## Respuestas Técnicas
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 1. ¿Cómo manejarías el refresh token en una integración real con Azure AD B2C?
+Utilizaría un interceptor HTTP dedicado exclusivamente a manejar errores 401 (Unauthorized). Cuando el `accessToken` expire, el interceptor detendría las peticiones pendientes, usaría el `refreshToken` almacenado (preferiblemente en una cookie `HttpOnly` para seguridad) para solicitar un nuevo par de tokens a Azure AD, actualizaría el almacenamiento y reintentaría las peticiones originales.
 
-## Code scaffolding
+### 2. ¿Qué estrategia usarías para cachear las respuestas de la API de tareas?
+Implementaría una estrategia de cacheo en el `TaskService` utilizando RxJS con `shareReplay(1)`. Esto permite compartir la última respuesta de la API entre múltiples suscriptores y reducir el número de peticiones. Además, utilizaría un mecanismo de invalidación de caché basado en tiempo (`TTL - Time To Live`) para asegurar que los datos no queden obsoletos.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### 3. ¿Cómo implementarías Server-Side Rendering (SSR) en esta aplicación y qué beneficios traería?
+Utilizaría Angular Universal (`ng add @angular/ssr`). Esto permitiría que el servidor renderice las páginas inicialmente, enviando HTML pre-renderizado al navegador.
+**Beneficios:**
+* **Mejor SEO:** Los motores de búsqueda pueden indexar el contenido fácilmente.
+* **Mejor rendimiento percibido (FCP):** El usuario ve el contenido más rápido, ya que no tiene que esperar a que se descargue y ejecute todo el bundle de JS antes de ver algo en pantalla.
