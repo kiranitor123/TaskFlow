@@ -1,0 +1,23 @@
+@import '../../shared/styles/variables';
+@import '../../shared/styles/mixins';
+
+.dashboard-container {
+  padding: $spacing-md;
+}
+
+.task-grid {
+  display: grid;
+  gap: $spacing-md;
+
+  @include respond-to(mobile) {
+    grid-template-columns: 1fr;
+  }
+  
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
