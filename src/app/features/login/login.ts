@@ -9,7 +9,7 @@ import { AuthService } from '../../core/auth/services/auth';
     standalone: true,
     imports: [CommonModule, FormsModule],
     templateUrl: './login.html',
-    styleUrl: './login.css'
+    styleUrl: './login.scss'
 })
 export class LoginComponent {
     email = '';
