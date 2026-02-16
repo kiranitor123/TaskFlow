@@ -1,0 +1,10 @@
+<div class="task-card" [class.completed]="task.completed">
+  <h3>{{ task.title }}</h3>
+  <p>ID: {{ task.id }}</p>
+  
+  <div class="actions">
+    <button (click)="toggleTask()">
+      {{ task.completed ? 'Reabrir' : 'Completar' }}
+    </button>
+  </div>
+</div>

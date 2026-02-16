@@ -1,0 +1,25 @@
+<div class="dashboard-container">
+  <h2>TaskFlow Dashboard</h2>
+
+  <div class="toolbar">
+    <select (change)="changeFilterState($event)" [value]="filterState()">
+      <option value="all">Todas</option>
+      <option value="completed">Completadas</option>
+      <option value="pending">Pendientes</option>
+    </select>
+    
+    <input type="text" placeholder="Buscar tarea..." (input)="onSearchChange($event.target.value)">
+  </div>
+
+  @if (loading()) {
+    <div class="spinner">Cargando...</div>
+  } @else if (error()) {
+    <div class="error">{{ error() }}</div>
+  } @else {
+    <div class="task-grid">
+      @for (task of filteredTasks(); track task.id) {
+        <app-task-card [task]="task"></app-task-card>
+      }
+    </div>
+  }
+</div>
